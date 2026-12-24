@@ -1,4 +1,4 @@
-# 点餐系统后端（order）
+# Ordering-system 后端
 
 本后端根据仓库中微信小程序前端的请求和页面字段实现，覆盖登录、首页、菜单、下单、订单列表、订单详情、备注、支付和消费记录。
 
@@ -37,7 +37,7 @@ GitHub 仓库中不包含真实的数据库密码、微信 AppSecret 或本地�
 3. 运行 `com.example.order.OrderApplication`。
 4. 浏览器或 curl 访问 `http://127.0.0.1:8080/user/checkLogin`，应返回类似 `{"credit":null,"isLogin":false}` 的 200 JSON。
 5. 在微信开发者工具中打开小程序目录并编译运行。本地开发时在 `project.private.config.json` 中把 `urlCheck` 设为 `false`，模拟器即可访问本地 HTTP 后端；该私有配置不提交到仓库。
-6. 需要重新构建时，在 `order` 目录执行 `mvnw.cmd clean package`（需要先配置 JDK 17）；也可以直接用 IDEA 的 Maven 工具窗口执行。
+6. 需要重新构建时，在 `backend` 目录执行 `mvnw.cmd clean package`（需要先配置 JDK 17）；也可以直接用 IDEA 的 Maven 工具窗口执行。
 
 ## 接口
 

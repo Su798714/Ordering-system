@@ -9,10 +9,10 @@
         <relativePath/> <!-- lookup parent from repository -->
     </parent>
     <groupId>com.example</groupId>
-    <artifactId>order</artifactId>
+    <artifactId>ordering-system</artifactId>
     <version>0.0.1-SNAPSHOT</version>
-    <name>order</name>
-    <description>order</description>
+    <name>Ordering-system</name>
+    <description>Ordering-system backend</description>
     <url/>
     <licenses>
         <license/>
