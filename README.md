@@ -46,7 +46,7 @@ Ordering-system 是一个基于微信小程序原生框架和 Spring Boot 的在
 │  └─ README.md                     # 接口与业务规则详情
 ├─ database/
 │  └─ weixin_init.sql               # 脱敏后的数据库初始化脚本
-├─ dist/                            # 生成的 ZIP 包（不提交）
+├─ dist/                            # 生成的 ZIP 包
 ├─ .gitignore
 └─ README.md
 ```
@@ -131,12 +131,3 @@ mysql -uroot -p --default-character-set=utf8mb4 < database\weixin_init.sql
 | GET | `/food/record` | 已支付订单的消费记录 |
 
 详细请求体、返回结构、价格/满减/库存/权限规则见 [backend/README.md](backend/README.md)。
-
-## 安全与发布注意
-
-- 不要提交 `backend/src/main/resources/application-local.properties`、`DB_PASSWORD` 的值、微信 AppSecret、数据库真实导出或含个人信息的截图。
-- `miniprogram/project.private.config.json` 是微信开发者工具的本地配置，已在 `.gitignore` 中忽略。
-- 不要提交 `backend/target/`、`.idea/`、依赖包和编译生成的 JAR；需要发布二进制文件时请放到 GitHub Releases，而不是主分支。
-- 如果曾把真实密码或 AppSecret 提交到 Git 历史，需要立即更换数据库密码/重置 AppSecret，并清理历史提交；仅仅再提交一个删除提交是不够的。
-- 仓库中的 [database/weixin_init.sql](database/weixin_init.sql) 是脱敏初始化脚本，不包含真实 AppSecret、数据库密码、用户 openid 或历史订单；AppID 是公开标识，仍保留以便与小程序配置对应。
-- 仓库不包含真实微信登录凭证和真实数据库导出；公开分享前请确认你拥有所用图片、文本和代码的发布权利。
