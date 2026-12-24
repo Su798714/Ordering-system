@@ -1,0 +1,6 @@
+<view class="navigation-bar" style="background: {{ background }}; color: {{ color }};">
+  <view class="navigation-bar-left" wx:if="{{ back }}">
+    <text class="navigation-bar-back" bindtap="onBack">返回</text>
+  </view>
+  <view class="navigation-bar-title">{{ title }}</view>
+</view>

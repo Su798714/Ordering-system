@@ -1,0 +1,3 @@
+# 复制本文件为同目录下的 application-local.properties，并填入本机的 MySQL 密码。
+# application-local.properties 已被 .gitignore 忽略，不要提交到 GitHub。
+spring.datasource.password=your-mysql-password
