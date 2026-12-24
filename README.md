@@ -173,7 +173,7 @@ find miniprogram -path '*/node_modules' -prune -o -name '*.js' -print0 | xargs -
 ```
 
 - 本次整理时在本机使用 Maven Wrapper 实际运行后端测试：**1 个测试通过，0 失败，BUILD SUCCESS**，并完成小程序 **12/12** 个 JS 文件语法检查；后端 mapper XML 文件格式正常。
-- `.github/workflows/ci.yml` 会在 push / PR 时使用 **JDK 17** 运行 `mvnw -B test`，并自动检查小程序 JavaScript 语法。
+- `.github/workflows/ci.yml` 已在本仓库 GitHub Actions 实际运行通过：主分支 push 使用 **JDK 17** 运行 `mvnw -B test`，并自动检查小程序 JavaScript 语法；`actions/setup-java` 已通过 Dependabot 升级至 v6，合并后的 CI 同样为 `success`。
 - 后端公开测试目前只有 Spring 上下文加载；业务规则（金额、满减、库存、幂等、归属隔离）的验证记录见 [backend/README.md](backend/README.md)，正式发布前建议把关键业务场景补成可重复的自动化集成测试。
 
 ## 配置与发布安全

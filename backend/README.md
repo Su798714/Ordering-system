@@ -78,6 +78,8 @@ GitHub 仓库中不包含真实的数据库密码、微信 AppSecret 或本地�
 
 `src/test/java/com/example/order/OrderApplicationTests.java` 已改为只加载 Spring 上下文的普通测试，原来会运行代码生成器并写入工程外目录的逻辑已移除。
 
+> 当前仓库内可自动执行的测试只有上述 Spring 上下文加载（1 个测试）；以下为前期开发过程中的临时验证记录，对应脚本未包含在仓库中，不能由 CI 直接复现。重要业务规则建议后续补成可重复的自动化集成测试。
+
 本次开发另外验证了：
 
 - `mvn test` 通过；

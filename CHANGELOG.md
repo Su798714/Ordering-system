@@ -16,6 +16,10 @@
 - 恢复根目录 `.gitignore` 对本地数据库配置、`.env` 及证书私钥的忽略规则。
 - 修正 README：移除不存在的 `dist/` 目录及实际未使用的 WXS 描述，补充测试、CI 与发布安全说明。
 
+### Changed
+
+- 合并 Dependabot PR #2，将 `actions/setup-java` 从 v4 升级到 v6；主分支 CI 在 JDK 17 下通过。
+
 ## [0.1.0] - 2026-12-24
 
 ### Added
