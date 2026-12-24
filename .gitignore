@@ -5,14 +5,6 @@ backend/target/
 .vscode/
 *.log
 
-# 本地私密配置，禁止提交
-backend/src/main/resources/application-local.properties
-.env
-.env.*
-*.pem
-*.key
-*.jks
-
 # 微信开发者工具本地配置与依赖缓存
 miniprogram/project.private.config.json
 miniprogram/node_modules/
