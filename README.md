@@ -44,6 +44,8 @@
 │  ├─ src/test/
 │  ├─ pom.xml / mvnw / mvnw.cmd
 │  └─ README.md                     # 接口与业务规则详情
+├─ database/
+│  └─ weixin_init.sql               # 脱敏后的数据库初始化脚本
 ├─ dist/                            # 生成的 ZIP 包（不提交）
 ├─ .gitignore
 └─ README.md
@@ -60,13 +62,29 @@
 
 ### 2. 准备数据库
 
-在 MySQL 中准备业务库 `weixin`，需要包含这些表：`setting`、`category`、`food`、`order1`、`order_food`、`user`（项目还保留了 `admin`、`chat_message` 两张表）。
+仓库提供了脱敏初始化脚本 [database/weixin_init.sql](database/weixin_init.sql)，在 MySQL 8.0+ 中运行即可创建 `weixin` 库及 8 张表并写入基础数据：
 
-数据库的菜单和配置数据不在本仓库中（为避免误提交 AppSecret 和用户信息，仓库未包含真实数据库导出）。可以从你的本地数据库备份初始化，并确保：
+- 保留 9 个分类、81 个菜品和图片/满减配置
+- 所有菜品库存 `remaining` 初始化为 10
+- `user`、`order1`、`order_food`、`admin`、`chat_message` 初始为空
+- `setting.appsecret` 为占位符，不包含真实 AppSecret 或数据库密码
 
-- `setting.appid` 与小程序使用的 AppID 一致；
-- `setting.appsecret` 填写自己的小程序 AppSecret，**不要提交到仓库**；
-- `category`、`food` 有分类和菜品数据，`food.image_url` 指向 `static/uploads/images/` 下已有的图片。
+在仓库根目录的 Windows 命令提示符中执行（MySQL 客户端需在 PATH 中）：
+
+```cmd
+mysql -uroot -p --default-character-set=utf8mb4 < database\weixin_init.sql
+```
+
+也可以在 Navicat、MySQL Workbench 中打开该 SQL 文件直接运行；`mysql` 不在 PATH 时请使用它的完整路径。
+
+脚本会 `DROP TABLE IF EXISTS` 后重建这 8 张表，**不要直接对已有的 `weixin` 库执行且不备份**；建议先确认库是空的或先备份。导入后需要：
+
+1. 在 MySQL 中用自己的微信 AppSecret 更新占位值：
+   ```sql
+   UPDATE weixin.setting SET value = '你的微信AppSecret' WHERE name = 'appsecret';
+   ```
+2. `setting.appid` 和 `miniprogram/project.config.json` 中的 `appid` 默认保留原项目的 AppID；如果使用自己的小程序，请把两处都改成自己的 AppID。
+3. **不要把真实 AppSecret 写回 SQL 文件或提交到仓库。**
 
 ### 3. 配置并启动后端
 
@@ -120,4 +138,5 @@
 - `miniprogram/project.private.config.json` 是微信开发者工具的本地配置，已在 `.gitignore` 中忽略。
 - 不要提交 `backend/target/`、`.idea/`、依赖包和编译生成的 JAR；需要发布二进制文件时请放到 GitHub Releases，而不是主分支。
 - 如果曾把真实密码或 AppSecret 提交到 Git 历史，需要立即更换数据库密码/重置 AppSecret，并清理历史提交；仅仅再提交一个删除提交是不够的。
-- 仓库当前不附带数据库初始化 SQL 和真实微信登录凭证；公开分享前请确认你拥有所用图片、文本和代码的发布权利。
+- 仓库中的 [database/weixin_init.sql](database/weixin_init.sql) 是脱敏初始化脚本，不包含真实 AppSecret、数据库密码、用户 openid 或历史订单；AppID 是公开标识，仍保留以便与小程序配置对应。
+- 仓库不包含真实微信登录凭证和真实数据库导出；公开分享前请确认你拥有所用图片、文本和代码的发布权利。
